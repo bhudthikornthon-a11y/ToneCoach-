@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ToneCoach – ฝึกเสียงวรรณยุกต์ ไทย จีน เวียดนาม กวางตุ้ง</title>
+<meta name="claude:search" content="ToneCoach เป็นเว็บแอปฝึกออกเสียงวรรณยุกต์สำหรับผู้เรียนภาษา รองรับภาษาไทย จีนกลาง เวียดนาม และกวางตุ้ง พูดผ่านไมโครโฟนแล้วดูเส้นระดับเสียงของคุณเทียบกับเสียงเป้าหมายเป็นกราฟสี มีคำแนะนำว่าควรสูงหรือต่ำขึ้น เกมทายเสียง และสถิติ ดีไซน์สีสดใสใช้ง่ายเป็นขั้นตอน คล้ายแอป pronunciation trainer และ tone trainer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
+--bg:#eef2f6;--card:#fff;--tx:#14202b;--mu:#5d6c7a;--ac:#3b6fd4;--ok:#1f9d63;--bd:#d6404a;--ln:#e0e6ec;--sh:0 2px 10px rgba(20,32,43,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e141a;--card:#17212a;--tx:#eaf0f5;--mu:#98a8b6;--ac:#6f9bff;--ok:#4cc88e;--bd:#ff6b75;--ln:#2a3844;--sh:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e141a;--card:#17212a;--tx:#eaf0f5;--mu:#98a8b6;--ac:#6f9bff;--ok:#4cc88e;--bd:#ff6b75;--ln:#2a3844;--sh:none}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Sarabun","Noto Sans Thai",system-ui,sans-serif;max-width:560px;margin-inline:auto;padding:0 14px 100px}
+.hero{margin:0 -14px 12px;padding:18px 18px 16px;background:linear-gradient(135deg,#3b6fd4,#8a4fc7);color:#fff;border-radius:0 0 24px 24px}
+.hero h1{font-size:22px;margin:0}.hero p{margin:2px 0 0;font-size:14px;opacity:.9}
+.langs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}.langs button{flex:none;padding:8px 14px;border-radius:20px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;font-size:15px;font-weight:600}
+.langs button.on{border-color:var(--ac);background:var(--ac);color:#fff}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.st{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}.st i{width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.st.done i{background:var(--ok)}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}
+.tg button{padding:10px 4px 8px;border-radius:14px;border:2px solid var(--ln);border-top:5px solid var(--c);background:var(--bg);color:var(--tx);font:inherit;line-height:1.25}
+.tg button b{display:block;font-size:26px}.tg button span{display:block;font-size:12px;color:var(--mu)}.tg button.on{border-color:var(--c);background:var(--card);box-shadow:0 0 0 2px var(--c)}
+.w{text-align:center}.w b{font-size:40px;line-height:1.1;display:block}.w span{color:var(--mu);font-size:14px}
+canvas{width:100%;height:200px;background:var(--bg);border-radius:14px;margin-top:8px}
+.lg{display:flex;justify-content:center;gap:16px;font-size:13px;color:var(--mu);margin-top:6px}.lg u{text-decoration:none}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:var(--ac);color:#fff;font:inherit;font-weight:700;font-size:16px;margin-top:10px}
+.btn.s{background:var(--bg);color:var(--tx);border:2px solid var(--ln)}.btn:disabled{opacity:.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mic{background:#d6404a;font-size:18px;padding:18px}.mic.rec{animation:pu 1s infinite}
+@keyframes pu{0%,100%{box-shadow:0 0 0 0 rgba(214,64,74,.5)}50%{box-shadow:0 0 0 14px rgba(214,64,74,0)}}
+.res{text-align:center;display:none}.res .e{font-size:48px}.res h3{margin:4px 0;font-size:20px}.res p{margin:4px 0;color:var(--mu);font-size:14px}
+.sc{height:10px;background:var(--ln);border-radius:5px;overflow:hidden;margin:8px 0}.sc i{display:block;height:100%;background:var(--ok)}
+.hint{font-size:13px;color:var(--mu);margin-top:8px}
+.bars div{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px}.bars span{width:84px;font-weight:600}.bars i{display:block;height:14px;border-radius:7px;background:var(--c);min-width:4px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;max-width:560px;margin:auto;background:var(--card);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;padding:4px}nav button b{display:block;font-size:22px;font-weight:400}nav button.on{color:var(--ac);font-weight:700}
+.rd{display:inline-flex;gap:8px;align-items:baseline;background:rgba(59,111,212,.14);color:var(--ac);padding:6px 18px;border-radius:22px;margin:10px 0 2px;font-size:24px;font-weight:700}.rd small{font-size:12px;font-weight:400;color:var(--mu)}.hint2{font-size:14px;color:var(--mu);margin-top:6px}.w b{font-size:48px}.tg button{position:relative}.tg em{position:absolute;top:4px;right:6px;font-style:normal;font-size:12px;color:#fff;background:var(--ok);width:18px;height:18px;border-radius:50%;line-height:18px}
+.recp{display:none;position:fixed;left:14px;right:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:9;max-width:532px;margin:auto;padding:12px 14px;border-radius:16px;background:var(--card);border:2px solid var(--bd);box-shadow:0 6px 24px rgba(0,0,0,.25)}.recp.on{display:block}.rl{display:flex;align-items:center;gap:10px}.rl i{width:14px;height:14px;border-radius:50%;background:var(--bd);flex:none;animation:bl 1s infinite}.rl b{flex:1;font-size:15px}.rl span{font-size:13px;color:var(--mu)}@keyframes bl{50%{opacity:.2;transform:scale(.7)}}.rm,.rt{height:10px;background:var(--ln);border-radius:5px;overflow:hidden;margin-top:8px}.rm u,.rt u{display:block;height:100%;width:0;text-decoration:none}.rm u{background:var(--ok);transition:width .05s}.rt u{background:var(--bd)}
+:root{--bg:#f3f5fb;--ac:#5b5bd6;--ac2:#8a4fc7;--sh:0 8px 28px rgba(60,70,140,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#151b2e;--ac:#8b8bff;--ac2:#b07cf0;--ln:#27304a}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#151b2e;--ac:#8b8bff;--ac2:#b07cf0;--ln:#27304a}
+body{font-family:"Prompt","Sarabun","Noto Sans Thai",system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(600px 320px at 100% 0,rgba(138,79,199,.14),transparent),radial-gradient(500px 320px at 0 35%,rgba(91,91,214,.10),transparent);background-attachment:fixed;padding-bottom:120px}
+.hero{position:relative;overflow:hidden;padding:24px 20px 22px;background:linear-gradient(135deg,#4f6bf0 0%,#8a4fc7 55%,#e0559c 100%);border-radius:0 0 34px 34px;box-shadow:0 14px 32px rgba(110,80,200,.35)}
+.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero h1{font-size:30px;letter-spacing:.3px;font-weight:700}.hero p{font-size:15px;margin-top:4px}
+.eq{display:flex;align-items:flex-end;gap:5px;height:38px;margin-bottom:10px}.eq i{width:6px;height:100%;border-radius:3px;background:rgba(255,255,255,.88);transform-origin:bottom;animation:eq 1.1s ease-in-out infinite}
+.eq i:nth-child(3n+1){animation-delay:-.3s}.eq i:nth-child(3n+2){animation-delay:-.7s}.eq i:nth-child(4n){animation-duration:1.5s}.eq i:nth-child(5n){animation-duration:.8s}
+@keyframes eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips span{background:rgba(255,255,255,.2);padding:4px 12px;border-radius:14px;font-size:13px}
+.langs{padding:4px 2px 14px}.langs button{border:2px solid transparent;box-shadow:var(--sh);border-radius:24px;padding:10px 18px}
+.langs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;box-shadow:0 8px 18px rgba(91,91,214,.4)}
+.card{border-radius:24px;padding:18px;border:1px solid rgba(120,130,200,.10)}
+.st{font-size:17px}.st i{width:30px;height:30px;font-size:15px;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 4px 10px rgba(91,91,214,.35)}.st.done i{background:linear-gradient(135deg,#1f9d63,#4cc88e)}
+.tg button{border:2px solid transparent;background:var(--bg);border-radius:18px;padding:16px 4px 10px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.tg button::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.tg button.on{background:var(--c);background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 68%,#000));color:#fff;transform:translateY(-3px);box-shadow:0 10px 20px color-mix(in srgb,var(--c) 45%,transparent);border-color:transparent}
+.tg button.on span{color:rgba(255,255,255,.88)}.tg button.on em{background:#fff;color:var(--ok)}.tg button.on::before{background:rgba(255,255,255,.35)}
+.w b{font-size:58px;font-weight:700;background:linear-gradient(135deg,var(--tc,var(--ac)),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rd{background:linear-gradient(135deg,rgba(91,91,214,.16),rgba(138,79,199,.16));font-size:26px;padding:8px 22px}
+canvas{background:linear-gradient(180deg,rgba(91,91,214,.07),rgba(138,79,199,.04));border:1px solid var(--ln);border-radius:18px}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));border-radius:16px;box-shadow:0 8px 18px rgba(91,91,214,.35);transition:transform .1s}.btn:active{transform:scale(.98)}.btn.s{background:var(--bg);box-shadow:none}
+.mic{background:linear-gradient(135deg,#ff5a6a,#d6404a);box-shadow:0 10px 24px rgba(214,64,74,.4);font-size:19px;padding:20px;border-radius:20px}
+.res{background:linear-gradient(160deg,var(--card),var(--bg))}.res .e{font-size:64px;animation:pop .45s}@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.sc{height:12px}.sc i{background:linear-gradient(90deg,#f5a623,#1f9d63)}
+.bars i{height:16px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff))}
+section.on{animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:28px;border:1px solid var(--ln);box-shadow:0 12px 32px rgba(40,50,110,.22);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+nav button{border-radius:22px;padding:6px 4px;transition:background .2s}nav button.on{background:linear-gradient(135deg,rgba(91,91,214,.16),rgba(138,79,199,.16));color:var(--ac)}
+.recp{bottom:calc(100px + env(safe-area-inset-bottom,0px));border-radius:20px}
+@media (prefers-reduced-motion:reduce){.eq i,.mic.rec,.res .e,section.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>ToneCoach</h1><p>ฝึกเสียงวรรณยุกต์ให้ถูก ดูเสียงของคุณเป็นกราฟสี</p><div class="chips"><span>🇹🇭 🇨🇳 🇻🇳 🇭🇰 4 ภาษา</span><span>🎙️ พูดแล้วเห็นกราฟทันที</span></div></div>
+<div class="langs" id="lg"></div>
+
+<section id="a" class="on">
+<div class="card" id="c1"><div class="st" id="s1"><i>1</i><span>วัดเสียงปกติของคุณ</span></div>
+<div class="hint" id="cs">ให้ระบบรู้ช่วงเสียงของคุณ ใช้ได้กับทุกภาษา วัดครั้งเดียวพอ</div>
+<button class="btn" id="cal">🎤 พูด "อาาา" ค้างไว้ 3 วินาที</button></div>
+<div class="card"><div class="st"><i>2</i><span>เลือกเสียงที่จะฝึก</span></div><div class="tg" id="tg"></div></div>
+<div class="card"><div class="st"><i>3</i><span>ฟังตัวอย่าง</span></div>
+<div class="w"><b id="wd"></b><span id="wm"></span><div id="rdg"></div></div>
+<canvas id="cv"></canvas>
+<div class="lg"><span><u style="color:var(--tc)">▬</u> เสียงเป้าหมาย</span><span><u style="color:#f5a623">━</u> เสียงของคุณ</span></div>
+<div class="two"><button class="btn s" id="pl">🔊 ฟังเส้นเสียง</button><button class="btn s" id="ps">🗣️ ฟังคนพูด</button></div></div>
+<div class="card"><div class="st"><i>4</i><span>พูดตาม</span></div>
+<button class="btn mic" id="rc">🎙️ กดแล้วพูดเลย</button>
+<div class="hint" id="rh">พูดคำเดียวชัด ๆ ใกล้ไมค์ ในที่เงียบ</div></div>
+<div class="card res" id="res"><div class="e" id="re"></div><h3 id="rt"></h3><div class="sc"><i id="rb"></i></div><p id="rd"></p><button class="btn" id="nx">ฝึกเสียงถัดไป ▶</button><button class="btn s" id="rt2">🔁 ลองอีกครั้ง</button></div>
+</section>
+
+<section id="b"><div class="card"><div class="w"><b id="qs">🎧</b><span id="qsc">ฟังเสียงแล้วเลือกว่าเป็นเสียงอะไร · คะแนน 0/0</span></div>
+<button class="btn" id="qp">🔊 เล่นเสียงโจทย์</button></div>
+<div class="card"><div class="tg" id="qt"></div></div></section>
+
+<section id="c"><div class="card"><div class="st"><i>📊</i><span>อัตราตอบถูกของแต่ละเสียง</span></div><div class="bars" id="bars"></div><button class="btn s" id="clr">ล้างสถิติและเสียงปกติ</button></div></section>
+
+<section id="d"><div class="card"><div class="st"><i>?</i><span>วิธีใช้</span></div>
+<p style="margin-top:0">1) วัดเสียงปกติ เพื่อให้ระบบรู้ว่าเสียงของคุณสูงต่ำแค่ไหน<br>2) เลือกภาษาและเสียงที่อยากฝึก<br>3) ฟังเส้นเสียงตัวอย่าง (แถบสี)<br>4) กดไมค์แล้วพูดคำนั้น ดูเส้นสีส้มของคุณ ยิ่งทับแถบสียิ่งดี</p>
+<p><b>รองรับ:</b> 🇹🇭 ไทย 5 เสียง · 🇨🇳 จีนกลาง 4 เสียง · 🇻🇳 เวียดนาม 6 เสียง · 🇭🇰 กวางตุ้ง 6 เสียง</p>
+<p class="hint">คำอ่านภาษาไทยเป็นการประมาณเพื่อช่วยอ่านตาม สิ่งสำคัญคือระดับเสียง ไม่ใช่ตัวสะกด · เส้นต้นแบบเป็นค่าประมาณสำหรับฝึก ไม่ใช่มาตรฐานทางภาษาศาสตร์ บางเสียงเวียดนามที่แยกด้วยคุณภาพเสียง (เช่น ngã กับ sắc) อาจแยกด้วยระดับเสียงอย่างเดียวได้ยาก เสียงของคุณประมวลผลในเครื่องเท่านั้น</p></div></div>
+
+<div class="recp" id="recp"><div class="rl"><i></i><b id="rtx">กำลังรับเสียง...</b><span id="rsec"></span></div><div class="rm"><u id="rmeter"></u></div><div class="rt"><u id="rtime"></u></div></div>
+<nav id="tabs"><button data-t="a" class="on"><b>🎤</b>ฝึก</button><button data-t="b"><b>🎧</b>ทายเสียง</button><button data-t="c"><b>📊</b>สถิติ</button><button data-t="d"><b>❓</b>วิธีใช้</button></nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const COL=["#e8742a","#2a7f9e","#8a4fc7","#1f9d63","#d6404a","#c79a12"];
+const LG={
+th:{n:"ไทย",f:"🇹🇭",sp:"th-TH",T:[["คา","กลาง","Mid","to be stuck",[0,0,-.5,-1,-1.5]],["ข่า","เอก","Low","galangal",[-3,-4,-5,-6,-7]],["ค่า","โท","Falling","value",[2,4,3,0,-5]],["ค้า","ตรี","High","to trade",[-1,1,3,4,3.5]],["ขา","จัตวา","Rising","leg",[-3,-3.5,-2,1,5]]]},
+zh:{n:"中文",f:"🇨🇳",sp:"zh-CN",T:[["妈 mā","声 1","High level","mother",[4,4,4,4,4]],["麻 má","声 2","Rising","hemp",[-1,-.5,1,3,4]],["马 mǎ","声 3","Dipping","horse",[-1,-3,-5,-3,0]],["骂 mà","声 4","Falling","to scold",[5,3,0,-3,-6]]]},
+vi:{n:"Việt",f:"🇻🇳",sp:"vi-VN",T:[["ma","ngang","Level","ghost",[1,1,1,1,1]],["mà","huyền","Low falling","but",[-1,-2,-3,-4,-5]],["má","sắc","Rising","cheek",[0,1,2,4,5]],["mả","hỏi","Dipping","tomb",[0,-2,-4,-3,0]],["mã","ngã","Broken rising","horse",[1,-1,1,4,5]],["mạ","nặng","Low heavy","rice seedling",[-2,-3,-4,-5,-6]]]},
+yue:{n:"粵語",f:"🇭🇰",sp:"zh-HK",T:[["詩 si1","調 1","High level","poem",[4,4,4,4,4]],["史 si2","調 2","High rising","history",[0,1,2,4,5]],["試 si3","調 3","Mid level","to try",[0,0,0,0,0]],["時 si4","調 4","Low falling","time",[-3,-4,-5,-5,-6]],["市 si5","調 5","Low rising","market",[-4,-4,-3,-1,0]],["事 si6","調 6","Low level","matter",[-3,-3,-3,-3,-3]]]}};
+let LV=0,LIVE=null,L="th",sel=0,user=null,ref=0,stats={},ctx,an,buf,mic=false,q=-1,qa=0,qo=0;
+try{ref=+localStorage.getItem("tc_ref")||0;stats=JSON.parse(localStorage.getItem("tc_st2")||"{}")}catch(e){}
+const store=()=>{try{localStorage.setItem("tc_ref",ref);localStorage.setItem("tc_st2",JSON.stringify(stats))}catch(e){}};
+const RD={zh:[["มา","สูงเรียบ ค้างระดับสูงเหมือนร้องโน้ตเดียว","แม่"],["หมา","เสียงขึ้น เหมือนถามว่า \"หา?\"","ป่าน"],["หม่า","ลงต่ำแล้วไต่ขึ้นเล็กน้อย","ม้า"],["ม่า","ตกลงแรงและเร็ว เหมือนสั่ง \"หยุด!\"","ดุด่า"]],vi:[["มา","เสียงราบ ระดับสูงกลาง","ผี"],["หม่า","ต่ำ และค่อย ๆ ลง","แต่"],["ม๊า","ขึ้นสูง","แก้ม"],["หมา","ลงต่ำแล้วขึ้น เหมือนสงสัย","หลุมศพ"],["ม๊า","ขึ้นแบบสะดุดในลำคอ","ม้า (หมากรุก)"],["ม่า","สั้น หนัก ต่ำ ตัดจบทันที","ต้นกล้าข้าว"]],yue:[["ซี","สูงเรียบ","บทกวี"],["ซี","ขึ้นสูงเร็ว","ประวัติศาสตร์"],["ซี","กลางเรียบ","ลอง"],["สี","ต่ำและลดลง","เวลา"],["สี","ต่ำแล้วขึ้นเล็กน้อย","ตลาด"],["สี","ต่ำเรียบ","เรื่อง"]]};
+const TN=()=>LG[L].T.map((a,i)=>{const d=(RD[L]||[])[i]||[];return{w:a[0],n:a[1],e:a[2],m:a[3],t:a[4],r:d[0],h:d[1],tm:d[2]}});
+function refreshGrid(){grid($("#tg"),i=>{sel=i;user=null;$("#res").style.display="none";show()},true);show()}
+const ST=()=>{if(!stats[L])stats[L]=TN().map(()=>({a:0,ok:0}));return stats[L]};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button,section").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#"+b.dataset.t).classList.add("on");if(b.dataset.t==="c")bars();window.scrollTo(0,0)});
+$("#lg").innerHTML=Object.keys(LG).map(k=>`<button data-k="${k}">${LG[k].f} ${LG[k].n}</button>`).join("");
+$("#lg").onclick=e=>{const b=e.target.closest("button");if(b){L=b.dataset.k;sel=0;user=null;q=-1;qa=qo=0;build()}};
+function grid(el,fn,words){el.innerHTML=TN().map((t,i)=>`<button data-i="${i}" style="--c:${COL[i]}"><b>${words?t.w.split(" ")[0]:t.n}</b><span>${words?t.n:t.e}</span>${words&&ST()[i].ok?"<em>✓</em>":""}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)}}
+function build(){document.querySelectorAll("#lg button").forEach(b=>b.classList.toggle("on",b.dataset.k===L));
+grid($("#tg"),i=>{sel=i;user=null;$("#res").style.display="none";show()},true);grid($("#qt"),answer,false);$("#qs").textContent="🎧";$("#qsc").textContent="ฟังเสียงแล้วเลือกว่าเป็นเสียงอะไร · คะแนน 0/0";$("#res").style.display="none";show();cs()}
+function show(){const t=TN()[sel];document.querySelectorAll("#tg button").forEach((b,i)=>b.classList.toggle("on",i===sel));$("#wd").textContent=t.w;$("#wm").textContent=t.n+" · "+(t.tm||t.m)+" · "+t.e;$("#rdg").innerHTML=t.r?'<div class="rd"><small>อ่านว่า</small>'+t.r+'</div><div class="hint2">💡 '+t.h+'</div>':'';$("#cv").parentNode.style.setProperty("--tc",COL[sel]);$("#rc").textContent="🎙️ กดแล้วพูด: "+t.w.split(" ")[0];draw()}
+function cs(){$("#s1").classList.toggle("done",!!ref);$("#cal").textContent=ref?"🔄 วัดเสียงใหม่":'🎤 พูด "อาาา" ค้างไว้ 3 วินาที';$("#cal").className=ref?"btn s":"btn";$("#s1 i").textContent=ref?"✓":"1";$("#cs").textContent=ref?"เสียงปกติของคุณ ~"+Math.round(ref)+" Hz (วัดใหม่ได้ทุกเมื่อ)":"ให้ระบบรู้ช่วงเสียงของคุณ ใช้ได้กับทุกภาษา วัดครั้งเดียวพอ"}
+const getCtx=()=>{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx};
+async function getMic(){if(mic)return true;try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});getCtx();const src=ctx.createMediaStreamSource(s);an=ctx.createAnalyser();an.fftSize=2048;src.connect(an);buf=new Float32Array(2048);mic=true;return true}catch(e){$("#rh").textContent="⚠️ ไม่ได้รับอนุญาตใช้ไมโครโฟน กรุณาอนุญาตในเบราว์เซอร์";return false}}
+function sample(){an.getFloatTimeDomainData(buf);let r0=0;for(let i=0;i<1536;i++)r0+=buf[i]*buf[i];LV=Math.sqrt(r0/1536);if(LV<.012)return 0;const sr=ctx.sampleRate,mn=Math.floor(sr/500),mx=Math.floor(sr/70);let b=0,bl=0;
+for(let l=mn;l<=mx;l++){let c=0;for(let i=0;i<1536;i++)c+=buf[i]*buf[i+l];if(c>b){b=c;bl=l}}return b/r0>.55&&bl?sr/bl:0}
+function listen(ms,done,live){const fs=[],t0=Date.now();let lv=0,n=0;LIVE=null;$("#recp").classList.add("on");const iv=setInterval(()=>{const f=sample(),t=Date.now()-t0;if(f){fs.push({t,f});lv=t}liveRec(fs,t,f,ms,live,++n);if(t>ms||(fs.length>8&&t-lv>350)){clearInterval(iv);$("#recp").classList.remove("on");LIVE=null;done(fs)}},25)}
+function liveRec(fs,t,f,ms,live,n){$("#rmeter").style.width=Math.min(100,LV*900)+"%";$("#rtime").style.width=Math.min(100,t/ms*100)+"%";$("#rsec").textContent="เหลือ "+Math.max(0,(ms-t)/1000).toFixed(1)+" วิ";
+$("#rtx").textContent=f?"ได้ยินเสียงคุณแล้ว ✓ พูดต่อได้":(t>1200&&!fs.length?"ยังไม่ได้ยิน ลองพูดให้ดังขึ้น":"กำลังรับเสียง... พูดได้เลย");
+if(live&&fs.length>2&&n%4===0){LIVE=fs;draw()}}
+$("#cal").onclick=async()=>{if(!await getMic())return;const b=$("#cal");b.disabled=true;b.classList.add("rec");$("#cs").textContent="กำลังฟัง... พูด \"อาาา\" ต่อเนื่อง";listen(3000,fs=>{b.disabled=false;b.classList.remove("rec");if(fs.length<15){$("#cs").textContent="ไม่ได้ยินชัด ลองใหม่ให้ใกล้ไมค์ขึ้น";return}const a=fs.map(x=>x.f).sort((x,y)=>x-y);ref=a[a.length>>1];store();cs()})};
+function rs(a,n){return[...Array(n)].map((_,i)=>{const x=i/(n-1)*(a.length-1),j=Math.floor(x),k=Math.min(a.length-1,j+1);return a[j]+(a[k]-a[j])*(x-j)})}
+function proc(fs){const runs=[];let cur=[];fs.forEach((p,i)=>{if(i&&p.t-fs[i-1].t>120){runs.push(cur);cur=[]}cur.push(p)});runs.push(cur);const r=runs.sort((a,b)=>b.length-a.length)[0];if(!r||r.length<8)return null;
+let st=r.map(p=>12*Math.log2(p.f/ref));for(let i=1;i<st.length;i++){while(st[i]-st[i-1]>6)st[i]-=12;while(st[i]-st[i-1]<-6)st[i]+=12}
+st=st.map((v,i)=>{const w=[st[i-1],v,st[i+1]].filter(x=>x!==undefined).sort((a,b)=>a-b);return w[w.length>>1]});return rs(st,20)}
+const off=(u,T)=>Math.max(-2.5,Math.min(2.5,u.reduce((s,v,i)=>s+v-T[i],0)/20));
+const rmse=(u,t)=>{const T=rs(t,20),o=off(u,T);return Math.sqrt(u.reduce((s,v,i)=>s+(v-o-T[i])**2,0)/20)};
+$("#rc").onclick=async()=>{if(!ref){$("#rh").textContent="⚠️ กรุณาวัดเสียงปกติในขั้น 1 ก่อน";$("#c1").scrollIntoView({behavior:"smooth"});return}if(!await getMic())return;const b=$("#rc"),T=TN();b.disabled=true;b.classList.add("rec");b.textContent="🔴 กำลังฟัง... พูดได้เลย";
+listen(3000,fs=>{b.disabled=false;b.classList.remove("rec");show();const u=proc(fs);if(!u){$("#rh").textContent="ไม่ได้ยินชัดเจน ลองพูดให้ดังขึ้น ยาวขึ้นเล็กน้อย แล้วกดใหม่";return}user=u;
+const e=T.map(t=>rmse(u,t.t)),best=e.indexOf(Math.min(...e)),score=Math.max(0,Math.round(100-e[sel]*14)),S=ST(),ok=best===sel;S[sel].a++;if(ok)S[sel].ok++;store();draw();refreshGrid();if(navigator.vibrate)try{navigator.vibrate(ok?[60]:[30,40,30])}catch(e){}
+const Tt=rs(T[sel].t,20),dm=u.reduce((s,v)=>s+v,0)/20-Tt.reduce((s,v)=>s+v,0)/20,ds=(u[19]-u[0])-(Tt[19]-Tt[0]);
+let tip=ok?"เยี่ยม! ลองฝึกเสียงอื่นต่อ":dm>1.8?"เสียงของคุณสูงไปหน่อย ลองพูดให้ต่ำลง":dm<-1.8?"เสียงของคุณต่ำไปหน่อย ลองพูดให้สูงขึ้น":ds>3?"ปลายเสียงควรขึ้นน้อยลง หรือลงมากขึ้น":ds<-3?"ปลายเสียงควรขึ้นมากขึ้น หรือลงน้อยลง":"ลองฟังเส้นเสียงตัวอย่างอีกครั้ง แล้วทำซ้ำ";
+$("#res").style.display="block";$("#re").textContent=ok?"🎉":"🤔";$("#rt").textContent=ok?"ถูกต้อง! ระบบได้ยินเป็นเสียง "+T[best].n:"ระบบได้ยินเป็นเสียง "+T[best].n+" ("+T[best].e+")";$("#rt").style.color=ok?"var(--ok)":"var(--bd)";$("#rb").style.width=score+"%";$("#rd").textContent="ความใกล้เคียง "+score+"/100 · "+tip;$("#res").scrollIntoView({behavior:"smooth",block:"nearest"})},true)};
+function contour(i,dur,base){getCtx();const T=rs(TN()[i].t,10),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g).connect(ctx.destination);const t0=ctx.currentTime+.05,b=base||ref||180;
+T.forEach((v,k)=>{const t=t0+k/9*dur,f=b*Math.pow(2,v/12);k?o.frequency.linearRampToValueAtTime(f,t):o.frequency.setValueAtTime(f,t)});
+g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.05);g.gain.setValueAtTime(.35,t0+dur-.08);g.gain.linearRampToValueAtTime(0,t0+dur);o.start(t0);o.stop(t0+dur+.05)}
+$("#pl").onclick=()=>contour(sel,.8);
+$("#nx").onclick=()=>{sel=(sel+1)%TN().length;user=null;$("#res").style.display="none";refreshGrid();$("#tg").scrollIntoView({behavior:"smooth",block:"center"})};
+$("#rt2").onclick=()=>{$("#res").style.display="none";$("#rc").scrollIntoView({behavior:"smooth",block:"center"})};
+$("#ps").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(TN()[sel].w.split(" ")[0]);u.lang=LG[L].sp;u.rate=.7;speechSynthesis.speak(u)}catch(e){$("#rh").textContent="อุปกรณ์นี้ไม่รองรับเสียงพูด ใช้ปุ่มฟังเส้นเสียงแทน"}};
+function draw(){const c=$("#cv"),dpr=devicePixelRatio||1,W=c.clientWidth,H=200;c.width=W*dpr;c.height=H*dpr;const g=c.getContext("2d");g.scale(dpr,dpr);
+const cs=getComputedStyle(document.documentElement),ln=cs.getPropertyValue("--ln"),mu=cs.getPropertyValue("--mu");const ys=v=>H-12-(v+10)/20*(H-24),xs=i=>16+i/19*(W-32);
+g.strokeStyle=ln;g.fillStyle=mu;g.font="11px sans-serif";g.lineWidth=1;[-8,0,8].forEach(v=>{g.beginPath();g.moveTo(30,ys(v));g.lineTo(W-6,ys(v));g.stroke()});g.fillText("สูง",4,16);g.fillText("ต่ำ",4,H-6);
+const T=rs(TN()[sel].t,20);g.globalAlpha=.38;g.strokeStyle=COL[sel];g.lineWidth=24;g.lineCap="round";g.lineJoin="round";g.beginPath();T.forEach((v,i)=>i?g.lineTo(xs(i),ys(v)):g.moveTo(xs(i),ys(v)));g.stroke();g.globalAlpha=1;
+if(LIVE&&LIVE.length>1){g.strokeStyle="#f5a623";g.lineWidth=5;g.beginPath();const t0=LIVE[0].t;LIVE.forEach((p,i)=>{const x=16+Math.min(1,(p.t-t0)/1500)*(W-32),y=ys(Math.max(-10,Math.min(10,12*Math.log2(p.f/ref))));i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+if(user){g.strokeStyle="#f5a623";g.lineWidth=5;g.beginPath();user.forEach((v,i)=>i?g.lineTo(xs(i),ys(v)):g.moveTo(xs(i),ys(v)));g.stroke()}}
+function answer(i){if(q<0){$("#qs").textContent="👆";$("#qsc").textContent="กด \"เล่นเสียงโจทย์\" ก่อน";return}qa++;const ok=i===q,t=TN()[q];if(ok)qo++;$("#qs").textContent=ok?"✅":"❌";$("#qsc").textContent=(ok?"ถูกต้อง! ":"เฉลย: ")+t.w.split(" ")[0]+" ("+t.n+") · คะแนน "+qo+"/"+qa;q=-1}
+$("#qp").onclick=()=>{if(q<0)q=Math.floor(Math.random()*TN().length);contour(q,.8,150+Math.random()*100);$("#qs").textContent="🎧";$("#qsc").textContent="ฟังแล้วเลือกคำตอบด้านล่าง · คะแนน "+qo+"/"+qa};
+function bars(){const S=ST();$("#bars").innerHTML=TN().map((t,i)=>{const s=S[i],p=s.a?Math.round(s.ok/s.a*100):0;return`<div style="--c:${COL[i]}"><span>${t.w.split(" ")[0]} ${t.n}</span><i style="width:${Math.max(4,p*1.6)}px"></i><b>${s.a?p+"%":"-"}</b><small style="color:var(--mu)">${s.a?"("+s.a+" ครั้ง)":"ยังไม่ได้ฝึก"}</small></div>`}).join("")}
+$("#clr").onclick=()=>{stats={};ref=0;store();bars();cs()};
+build();
+</script>
+</body>
+</html>
